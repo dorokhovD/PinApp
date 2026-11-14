@@ -1,15 +1,15 @@
 Приложение "Потеряно и найдено" 
-Создание объявлений о потерянных и найденных вещах и животных
+Размещение объявлений о потерянных и найденных вещах и животных
 
 Использованные технологии:
-- Kotlin Coroutines
+- Kotlin Coroutines, Flow
 - MVVM
 - Hilt
-- Coil
+- Coil, Okhttp
 - Navigation Compose
 - Material3 Design 
-- Firebase
-- 
+- Firebase (Storage, Auth, Firestore)
+
 
 Экран авторизации и регистрации
 
