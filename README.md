@@ -15,9 +15,13 @@
 
 <img width="811" height="848" alt="Снимок экрана 2026-11-05 163650" src="https://github.com/user-attachments/assets/4748c007-bdce-400b-a0f5-d577a2fae565" />&nbsp;
 
-Главный экран с объявлениями и фильтрацией по категориям и Городам
+Главный экран с объявлениями и фильтрацией по категориям и городам
 
 <img width="415" height="854" alt="главный экран" src="https://github.com/user-attachments/assets/1a3c948a-1972-4929-bded-c10c46d2885e" />&nbsp;
+
+Экран просмотра объявления
+ 
+<img width="377" height="789" alt="Снимок экрана чсч2026-11-14 204541" src="https://github.com/user-attachments/assets/bb9c6484-5cbb-42ad-aabc-73f71d48967b" />
 
 Экран фильтр по городу
 
