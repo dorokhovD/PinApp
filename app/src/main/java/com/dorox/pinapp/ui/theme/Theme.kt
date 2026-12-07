@@ -17,7 +17,7 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Orange200,
+    primary = Orange300,
     onPrimary = Color.White,
 
     secondary = Orange100,

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PinApp</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="title_activity_maps">MapsActivity</string>
+    <string name="no">Нет</string>
+    <string name="yes">Да</string>
+    <string name="log_in_to_manage_your_ads">Войдите, чтобы управлять своими объявлениями</string>
+    <string name="address">Адрес</string>
+    <string name="reward">%1$s ₽</string>
+    <string name="contact">Контакт</string>
+    <string name="sign_in">Вход</string>
+    <string name="sign_up">Регистрация</string>
+    <string name="reward_text">Награда</string>
+</resources>
