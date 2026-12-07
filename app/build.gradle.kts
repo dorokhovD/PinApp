@@ -17,6 +17,7 @@ private val properties = propertiesFile.inputStream().use {
     }
 }
 private val mapsApiKey = properties.getProperty("MAPS_API_KEY")
+private val addressApiKey = properties.getProperty("ADDRESS_API_KEY")
 
 android {
     namespace = "com.dorox.pinapp"
@@ -29,12 +30,16 @@ android {
         minSdk = 27
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "MAPS_API_KEY", "\"${mapsApiKey}\"")
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+
+        buildConfigField("String", "ADDRESS_API_KEY", "\"${addressApiKey}\"")
+        manifestPlaceholders["ADDRESS_API_KEY"] = addressApiKey
+
     }
 
     buildTypes {
@@ -82,6 +87,7 @@ dependencies {
 
     implementation(libs.androidx.navigation.compose)
     implementation(libs.retrofit)
+    implementation(libs.logging.interceptor)
     implementation(libs.converter.gson.v290)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
@@ -91,6 +97,7 @@ dependencies {
     implementation(libs.converter.kotlinx.serialization)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.zoomable.image.coil3)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.storage.ktx)
     implementation(libs.firebase.auth)
