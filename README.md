@@ -1,6 +1,9 @@
 Приложение "Потеряно и найдено" 
 Размещение объявлений о потерянных и найденных вещах и животных
 
+[Ссылка для скачивания](https://drive.google.com/drive/folders/1RnvegLUB-tHd6mHHaydcplJ9S2xJu9aS?usp=sharing) с Гугл диска
+
+
 Использованные технологии:
 - Kotlin Coroutines, Flow
 - MVVM
