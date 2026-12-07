@@ -1,6 +1,5 @@
 package com.dorox.pinapp.presentation.screen.user_posts
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,19 +31,20 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.dorox.pinapp.R
@@ -56,32 +56,31 @@ import com.dorox.pinapp.ui.theme.Blue50
 import com.dorox.pinapp.ui.theme.CustomAlertDialog
 import com.dorox.pinapp.ui.theme.CustomTextButton
 import com.dorox.pinapp.ui.theme.ErrorButton
+import com.dorox.pinapp.ui.theme.Gray150
+import com.dorox.pinapp.ui.theme.Gray200
 import com.dorox.pinapp.ui.theme.Gray500
-import com.dorox.pinapp.ui.theme.Green100
+import com.dorox.pinapp.ui.theme.Gray550
 import com.dorox.pinapp.ui.theme.Green200
 import com.dorox.pinapp.ui.theme.LoadingIndicator
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
-import com.dorox.pinapp.ui.theme.PinAppTheme
-import com.dorox.pinapp.ui.theme.Red100
 import com.dorox.pinapp.ui.theme.Red200
+import com.dorox.pinapp.ui.theme.ShowImageBox
 import com.dorox.pinapp.ui.theme.TextBoxWithStartIcon
 import com.dorox.pinapp.ui.theme.White100
-import com.google.firebase.Timestamp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UsersPostsScreen(
     viewModel: UserPostsViewModel = hiltViewModel(),
-    onBackIconClick: () -> Unit
+    onBackIconClick: () -> Unit,
+    onEditButtonClick: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsState()
 
-    val openDialog = remember { mutableStateOf(false) }
-
-    val deletedPostId = remember { mutableStateOf("") }
-
-    val deletedImageUrl = remember { mutableStateOf("") }
+    var openDialog by remember { mutableStateOf(false) }
+    var postIdToDeleted by remember { mutableStateOf("") }
+    var imageUrlToDeleted by remember { mutableStateOf("") }
 
 
 //    LaunchedEffect(state.error) {
@@ -112,21 +111,21 @@ fun UsersPostsScreen(
         }
     ) { innerPadding ->
 
-        if (openDialog.value) {
+        if (openDialog) {
             CustomAlertDialog(
                 onDismissRequest = {
-                    openDialog.value = false
+                    openDialog = false
                 },
                 title = "Вы действительно хотите удалить выбранное объявление?",
                 onCancelClick = {
-                    openDialog.value = false
+                    openDialog = false
                 },
                 onConfirmClick = {
-                    openDialog.value = false
+                    openDialog = false
                     viewModel.processCommand(
                         UserPostsCommand.DeletePost(
-                            postId = deletedPostId.value,
-                            imageUrl = deletedImageUrl.value
+                            postId = postIdToDeleted,
+                            imageUrl = imageUrlToDeleted
                         )
                     )
                     viewModel.refreshUserPosts()
@@ -145,17 +144,17 @@ fun UsersPostsScreen(
                 key = {it.postId }
             ) { post ->
 
-
                 UserPostCard(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+                        .animateItem(),
                     post = post,
-                    onEditButtonClick = { postId ->
-                        viewModel.processCommand(UserPostsCommand.EditPost(postId = postId))
+                    onEditButtonClick = {
+                        onEditButtonClick(post.postId)
                     },
-                    onDeleteButtonClick = { postId, imageUrl ->
-                        deletedPostId.value = postId
-                        deletedImageUrl.value = imageUrl
-                        openDialog.value = true
+                    onDeleteButtonClick = {
+                        postIdToDeleted = post.postId
+                        imageUrlToDeleted = post.imageUrl
+                        openDialog = true
                     }
                 )
             }
@@ -199,15 +198,15 @@ fun UsersPostsScreen(
 private fun UserPostCard(
     modifier: Modifier = Modifier,
     post: Post,
-    onEditButtonClick: (String) -> Unit,
-    onDeleteButtonClick: (String, String) -> Unit,
+    onEditButtonClick: () -> Unit,
+    onDeleteButtonClick: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(8.dp)
+        modifier = modifier
     ) {
 
     Card(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp)),
         elevation = CardDefaults.cardElevation(4.dp,),
@@ -222,12 +221,9 @@ private fun UserPostCard(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Start
+                horizontalArrangement = Arrangement.Start,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                val statusBackgroundColor =
-                    if (post.status == Status.FOUND.text) Green100
-                    else Red100
-
                 val statusTextColor =
                     if (post.status == Status.FOUND.text) Green200
                     else Red200
@@ -250,6 +246,16 @@ private fun UserPostCard(
                     horizontalDp = 0.dp,
                 )
 
+                Spacer(Modifier.width(8.dp))
+
+                TextBoxWithStartIcon(
+                    text = post.category,
+                    colorText = Gray550,
+                    colorBackground = Gray200,
+                    horizontalDp = 8.dp,
+                    verticalDp = 4.dp
+                )
+
                 TextBoxWithStartIcon(
                     modifier = Modifier
                         .weight(1f)
@@ -262,59 +268,50 @@ private fun UserPostCard(
                 )
             }
 
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(8.dp))
 
             Text(
                 text = post.title,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 2
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 2,
+                fontWeight = FontWeight.Bold
             )
 
-            Spacer(Modifier.height(4.dp))
-
-            Text(
-                text = post.description,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-
-            if (post.imageUrl != "") {
+            if (post.description.isNotBlank()) {
 
                 Spacer(Modifier.height(8.dp))
+
+                Text(
+                    text = post.description,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+
+
+            if (post.imageUrl.isNotBlank()) {
+
+                Spacer(Modifier.height(16.dp))
 
                 Card(
                     modifier = modifier
                         .fillMaxWidth()
+                        .heightIn(max = 400.dp)
                         .clip(RoundedCornerShape(24.dp)),
                     colors = CardDefaults.cardColors(containerColor = Orange5)
                 ) {
-                    val isPreview = LocalInspectionMode.current
-                    if (isPreview) {
-                        Image(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(250.dp)
-                                .clip(RoundedCornerShape(24.dp)),
-                            painter = painterResource(id = R.drawable.y1),
-                            contentDescription = null,
-                            contentScale = ContentScale.Fit
-                        )
-                    } else {
-                        AsyncImage(
-                            modifier = Modifier
-                                .heightIn(max = 250.dp)
-                                .align(alignment = Alignment.CenterHorizontally),
-                            //.clip(RoundedCornerShape(16.dp)),
-                            model = post.imageUrl,
-                            contentDescription = null,
-                            contentScale = ContentScale.Fit,
-                            placeholder = painterResource(R.drawable.ic_photo_250)
-                        )
-                    }
+                    AsyncImage(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        model = post.imageUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        placeholder = painterResource(R.drawable.ic_photo_250)
+                    )
 
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(16.dp))
 
             TextBoxWithStartIcon(
                 text = post.address,
@@ -322,7 +319,8 @@ private fun UserPostCard(
                 colorBackground = Color.Transparent,
                 horizontalDp = 0.dp,
                 icon = ImageVector.vectorResource(R.drawable.ic_location_pin),
-                tint = Black100
+                tint = Black100,
+                maxLines = 3
             )
 
             Spacer(Modifier.height(8.dp))
@@ -336,7 +334,7 @@ private fun UserPostCard(
                 tint = Black100
             )
 
-            if (post.reward.isNotEmpty()) {
+            if (post.reward.isNotBlank()) {
 
                 Spacer(Modifier.height(8.dp))
 
@@ -361,73 +359,47 @@ private fun UserPostCard(
                 modifier = Modifier.weight(1f),
                 containerColor = Blue50,
                 onClick = {
-                    onEditButtonClick(post.postId)
+                    onEditButtonClick()
                 }
             ) {
                 Icon(
+                    modifier = Modifier.size(20.dp),
                     imageVector = ImageVector.vectorResource(R.drawable.ic_edit),
                     contentDescription = null
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(4.dp))
 
-                Text("Редактировать")
+                Text(
+                    text = "Изменить",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
             }
 
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(8.dp))
 
             CustomTextButton(
                 modifier = Modifier.weight(1f),
                 containerColor = Red200.copy(alpha = 0.7f),
                 onClick = {
-                    onDeleteButtonClick(post.postId, post.imageUrl)
+                    onDeleteButtonClick()
                 }
             ) {
                 Icon(
+                    modifier = Modifier.size(20.dp),
                     imageVector = ImageVector.vectorResource(R.drawable.ic_delete),
                     contentDescription = null
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(4.dp))
 
-                Text("Удалить")
-            }
-        }
-    }
-}
-
-@Preview
-@Composable
-fun UserPostCardPreview() {
-    PinAppTheme() {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = Gray500)
-        ) {
-            item {
-                UserPostCard(
-                    post = Post(
-                        postId = "123",
-                        userId = "43251354",
-                        title = "Ноутбук Macbook",
-                        description = "Потерялся макбук около метро Семеновская",
-                        status = "Потеряно",
-                        category = "Ноутбуки",
-                        contact = "+79680842521",
-                        address = "Москва, м. Семеновская",
-                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/pinapp-a8970.firebasestorage.app/o/830af9df-d53d-4e5a-bd6e-fba357ab59ed.jpg?alt=media&token=65fe5d8f-c5d9-4abb-9077-5cdd8e5eeae1",
-                        reward = "10000",
-                        createdAt = Timestamp.now(),
-                        isClosed = false
-                    ),
-                    onEditButtonClick = {},
-                    onDeleteButtonClick = {
-
-                    } as (String, String?) -> Unit
+                Text(
+                    text = "Удалить",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
                 )
             }
-
         }
     }
-
-
 }

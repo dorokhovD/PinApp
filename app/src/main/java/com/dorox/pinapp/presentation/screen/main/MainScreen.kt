@@ -31,6 +31,7 @@ import com.dorox.pinapp.presentation.navigation.NavigationItem
 import com.dorox.pinapp.presentation.navigation.Screen
 import com.dorox.pinapp.presentation.screen.auth.AuthScreen
 import com.dorox.pinapp.presentation.screen.creation.CreatePostScreen
+import com.dorox.pinapp.presentation.screen.editing.EditPostScreen
 import com.dorox.pinapp.presentation.screen.map.MapScreen
 import com.dorox.pinapp.presentation.screen.posts.PostsScreen
 import com.dorox.pinapp.presentation.screen.profile.ProfileScreen
@@ -74,6 +75,7 @@ fun MainScreen() {
                     onCreatePostClick = {
                         navController.navigate(Screen.CreatePost.route)
                     },
+                    navController = navController
                 )
             },
             mapScreenContent = {
@@ -84,8 +86,7 @@ fun MainScreen() {
                     onFinished = {
                         navController.popBackStack()
                     },
-
-                    )
+                )
             },
             profileScreenContent = {
                 ProfileScreen(
@@ -114,9 +115,22 @@ fun MainScreen() {
                 UsersPostsScreen(
                     onBackIconClick = {
                         navController.popBackStack()
+                    },
+                    onEditButtonClick = {postId ->
+                        navController.navigate(Screen.EditPost.createRoute(postId = postId))
                     }
                 )
-            }
+            },
+            editPostScreenContent = {
+                EditPostScreen(
+                    onBackIconClick = {
+                        navController.popBackStack()
+                    },
+                    onFinished = {
+                        navController.navigate(Screen.Profile.route)
+                    },
+                )
+            },
         )
     }
 }
@@ -163,6 +177,9 @@ private fun AppBottomNavigationBar(
                                 launchSingleTop = true
                                 restoreState = true
                             }
+                        }
+                        if (selected && item.screen.route == Screen.Posts.route) {
+                            navController.currentBackStackEntry?.savedStateHandle?.set("scrollToTop", true)
                         }
 
                     },

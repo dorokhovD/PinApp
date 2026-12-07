@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dorox.pinapp.R
 import com.dorox.pinapp.presentation.screen.auth.AuthCommand.*
@@ -169,7 +170,10 @@ fun AuthScreen(
 
                     CustomOutlinedTextField(
                         value = currentState.email,
-                        placeholderText = "E-mail",
+                        label = {
+                            Text("E-mail")
+                        } ,
+                        placeholderText = "example@mail.ru",
                         leadingIcon = {
                             Icon(
                                 imageVector = ImageVector.vectorResource(R.drawable.ic_email),
@@ -182,11 +186,14 @@ fun AuthScreen(
                         }
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     CustomOutlinedTextField(
                         value = currentState.password,
-                        placeholderText = "Пароль",
+                        label = {
+                            Text("Пароль")
+                        } ,
+                        placeholderText = "",
                         leadingIcon = {
                             Icon(
                                 imageVector = ImageVector.vectorResource(R.drawable.ic_lock),
@@ -221,12 +228,9 @@ fun AuthScreen(
                             PasswordVisualTransformation()
                     )
 
-                    Spacer(modifier = Modifier.height(4.dp))
-
-
                     TextButton(
                         modifier = Modifier
-                            .padding(horizontal = 16.dp)
+                            .padding(horizontal = 8.dp, vertical = 0.dp)
                             .align(Alignment.End),
                         onClick = {
                             viewModel.processCommand(SwitchResetPasswordState(currentState))
@@ -238,7 +242,7 @@ fun AuthScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
 
                     CustomTextButton(
                         modifier = Modifier
@@ -250,7 +254,9 @@ fun AuthScreen(
                     ) {
                         Text(
                             text = "Войти",
-                            style = MaterialTheme.typography.bodyLarge
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         )
                     }
                 }
@@ -315,8 +321,10 @@ fun AuthScreen(
                         }
                     ) {
                         Text(
-                            text = "Отправить ссылку восстановления",
-                            style = MaterialTheme.typography.bodyLarge
+                            text = "Отправить ссылку",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         )
                     }
 
@@ -328,7 +336,10 @@ fun AuthScreen(
 
                     CustomOutlinedTextField(
                         value = currentState.displayName,
-                        placeholderText = "Имя",
+                        label = {
+                            Text("Имя")
+                        } ,
+                        placeholderText = "Введите имя",
                         leadingIcon = {
                             Icon(
                                 imageVector = ImageVector.vectorResource(R.drawable.ic_account_circle_24),
@@ -345,7 +356,10 @@ fun AuthScreen(
 
                     CustomOutlinedTextField(
                         value = currentState.email,
-                        placeholderText = "E-mail",
+                        label = {
+                            Text("E-mail")
+                        } ,
+                        placeholderText = "example@mail.ru",
                         leadingIcon = {
                             Icon(
                                 imageVector = ImageVector.vectorResource(R.drawable.ic_email),
@@ -362,7 +376,10 @@ fun AuthScreen(
 
                     CustomOutlinedTextField(
                         value = currentState.password,
-                        placeholderText = "Пароль",
+                        label = {
+                            Text("Пароль")
+                        } ,
+                        placeholderText = "Пароль от 6 символов",
                         leadingIcon = {
                             Icon(
                                 imageVector = ImageVector.vectorResource(R.drawable.ic_lock),
@@ -409,7 +426,9 @@ fun AuthScreen(
                     ) {
                         Text(
                             text = "Зарегистрироваться",
-                            style = MaterialTheme.typography.bodyLarge
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         )
                     }
 

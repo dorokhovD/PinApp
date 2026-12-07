@@ -45,14 +45,14 @@ class FireBasePostsRepository @Inject constructor(
              val docRef = collection.document() // Создание документа со сгенерированным id
              val uid = authRepository.getCurrentUserUid()
                  ?: return Result.failure(Exception("Пользователь не авторизирован"))
+
              val newPost  = post.copy(
                 postId = docRef.id,
                 userId = uid,
                 imageUrl = imageUrl ?: ""
 
              )
-             docRef.set(newPost)
-                 .await() // Сохранение поста в Firestore
+             docRef.set(newPost).await() // Сохранение поста в Firestore
              Result.success(newPost.postId)
         } catch (e: Exception) {
              Result.failure(e)
@@ -81,9 +81,70 @@ class FireBasePostsRepository @Inject constructor(
             .await()
     }
 
-    override suspend fun editPost(post: Post) {
-        TODO("Not yet implemented")
-    }
+    override suspend fun editPost(
+        post: Post,
+        newImageUri: Uri?,
+        deleteOldImage: Boolean
+    ): Result<Unit> = try {
+            val docRef = collection.document(post.postId) // Создание документа со сгенерированным id
+
+            // Получение текущего поста
+            val currentPost = docRef.get().await().toObject(Post::class.java)
+                ?: return Result.failure(Exception("Пост не найден"))
+
+            // Обработка нового изображения
+            val imageChanged = newImageUri != null || deleteOldImage
+
+            val newImageUrl: String? = when {
+                newImageUri != null -> uploadImage(newImageUri).getOrThrow()
+                deleteOldImage -> ""
+                else -> null
+            }
+
+            // Map с изменяемыми полями
+            val updatesPostMap = mutableMapOf<String, Any>(
+                "title" to post.title,
+                "description" to post.description,
+                "status" to post.status,
+                "category" to post.category,
+                "contact" to post.contact,
+                "address" to post.address,
+                "reward" to post.reward,
+            )
+            if (imageChanged) {
+                updatesPostMap["imageUrl"] = newImageUrl ?: ""
+            }
+
+        Log.d(
+            "editPost",
+            "postId=[${post.postId}] " +
+                    "post.imageUrl=[${post.imageUrl}] " +
+                    "current.imageUrl=[${currentPost.imageUrl}] " +
+                    "newImageUri=$newImageUri " +
+                    "deleteOldImage=$deleteOldImage " +
+                    "imageChanged=$imageChanged " +
+                    "updates=$updatesPostMap"
+        )
+
+            // Обновление Firestore
+            docRef.update(updatesPostMap).await()
+
+            // Удаление старого изображения, если оно было заменено или удалено
+            if (imageChanged && currentPost.imageUrl.startsWith("http")) {
+                try {
+                    storage.getReferenceFromUrl(currentPost.imageUrl)
+                        .delete()
+                        .await()
+                } catch (e: Exception) {
+                    Log.d("editPost", "Ошибка удаления старого фото", e)
+                }
+            }
+            Result.success(Unit)
+        } catch (e: Exception) {
+        Log.e("editPost", "Ошибка", e)
+            Result.failure(e)
+        }
+
 
     suspend fun uploadImage(imageUri: Uri): Result<String> {
         return try {
@@ -117,8 +178,8 @@ class FireBasePostsRepository @Inject constructor(
     // Посмотреть подробную информацию о посте
     override suspend fun getPostByPostId(postId: String) : Post {
         val docPost = collection.document(postId).get().await()
-        // Выбросить исключение если поста не оказалось/удалили
 
+        // Выбросить исключение если поста не оказалось/удалили
         if (!docPost.exists()) {
             throw NoSuchElementException("Пост $postId не найден")
         }

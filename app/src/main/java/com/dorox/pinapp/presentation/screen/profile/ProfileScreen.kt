@@ -136,8 +136,6 @@ fun ProfileScreen(
     }
 }
 
-
-
 @Composable
 private fun AnonymousProfile(
     modifier: Modifier = Modifier,
@@ -231,7 +229,12 @@ private fun AuthorizedProfile(
             .background(color = Orange5)
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().background(color = White100, shape = RoundedCornerShape(24.dp))
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    color = White100,
+                    shape = RoundedCornerShape(24.dp)
+                )
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
@@ -290,7 +293,8 @@ private fun AuthorizedProfile(
                     descriptionText = "Мои объявления",
                     startIconColor = Orange300,
                     endIcon = ImageVector.vectorResource(R.drawable.arrow_right),
-                    endIconColor = Orange300
+                    endIconColor = Orange300,
+                    verticalDp = 8.dp
                 )
 
                 HorizontalDivider(color = Orange5, thickness = 2.dp)
@@ -304,7 +308,8 @@ private fun AuthorizedProfile(
                     descriptionText = "Уведомления",
                     startIconColor = Orange300,
                     endIcon = ImageVector.vectorResource(R.drawable.arrow_right),
-                    endIconColor = Orange300
+                    endIconColor = Orange300,
+                    verticalDp = 8.dp
                 )
 
                 HorizontalDivider(color = Orange5, thickness = 2.dp)
@@ -318,7 +323,8 @@ private fun AuthorizedProfile(
                     descriptionText = "Настройки",
                     startIconColor = Orange300,
                     endIcon = ImageVector.vectorResource(R.drawable.arrow_right),
-                    endIconColor = Orange300
+                    endIconColor = Orange300,
+                    verticalDp = 8.dp
                 )
 
                 HorizontalDivider(color = Orange5, thickness = 2.dp)
@@ -332,7 +338,8 @@ private fun AuthorizedProfile(
                     descriptionText = "Помощь",
                     startIconColor = Orange300,
                     endIcon = ImageVector.vectorResource(R.drawable.arrow_right),
-                    endIconColor = Orange300
+                    endIconColor = Orange300,
+                    verticalDp = 8.dp
                 )
             }
     }

@@ -13,7 +13,7 @@ interface PostsRepository {
     suspend fun deletePost(postId: String, imageUrl: String)
 
     // редактирование поста
-    suspend fun editPost(post: Post)
+    suspend fun editPost(post: Post, newImageUri: Uri? = null, deleteOldImage: Boolean): Result<Unit>
 
     // получение поста для отображения в ModalBottomSheet
     suspend fun getPostByPostId(postId: String) : Post // получение поста

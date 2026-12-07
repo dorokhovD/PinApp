@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dorox.pinapp.R
 import com.dorox.pinapp.ui.theme.CustomOutlinedTextField
+import com.dorox.pinapp.ui.theme.DeepBrown
 import com.dorox.pinapp.ui.theme.LoadingIndicator
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
@@ -42,8 +43,7 @@ fun SelectCitySheet(
 
     Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight(0.9f)
+            .fillMaxWidth().fillMaxHeight(0.95f)
     ) {
         CustomOutlinedTextField(
             value = state.query,
@@ -94,8 +94,9 @@ fun SelectCitySheet(
                             }
                             .padding(16.dp),
                         text = city,
-                        maxLines = 1
-                        )
+                        maxLines = 2,
+                        color = DeepBrown
+                    )
                     HorizontalDivider(
                         modifier = Modifier,
                         color = Orange5, thickness = 2.dp
@@ -104,9 +105,5 @@ fun SelectCitySheet(
                 }
             }
         }
-
-
-
-
     }
 }

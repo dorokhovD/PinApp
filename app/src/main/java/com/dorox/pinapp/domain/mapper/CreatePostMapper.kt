@@ -14,7 +14,6 @@ fun CreatePostState.Creation.toPost() : Post {
         address = this.address,
         imageUrl = this.imageUrl,
         reward = this.reward,
-        isClosed = this.isClosed
     )
 }
 

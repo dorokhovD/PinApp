@@ -13,11 +13,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.collections.filter
+import kotlin.text.category
 
 @HiltViewModel
 class PostsViewModel @Inject constructor(
-    private val getAllPostsUseCase: GetAllPostsUseCase,
-    private val cityRepositoryImpl: CityRepositoryImpl
+    private val getAllPostsUseCase: GetAllPostsUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(PostsState())
@@ -66,7 +66,6 @@ class PostsViewModel @Inject constructor(
     fun refreshPosts() {
         viewModelScope.launch {
             _isRefreshing.value = true
-
             try {
                 val posts = getAllPostsUseCase()
                 _state.update {
@@ -121,6 +120,16 @@ class PostsViewModel @Inject constructor(
                     it.copy(query = "")
                 }
             }
+
+            PostsCommand.ClearCategory -> {
+                _state.update {
+                    it.copy(selectedCategory = Category.NOT_SELECTED)
+                }
+            }
+
+            PostsCommand.RefreshPosts -> {
+                refreshPosts()
+            }
         }
     }
 }
@@ -130,13 +139,15 @@ sealed interface PostsCommand {
     data class InputSearchQuery(val query: String) : PostsCommand
     data class SelectCategory(val category: Category) : PostsCommand
     data class SelectCity(val city: String): PostsCommand
+    data object RefreshPosts : PostsCommand
     data object ClearCity: PostsCommand
     data object ClearQuery: PostsCommand
+    data object ClearCategory: PostsCommand
 }
 
 data class PostsState(
     val query: String = "",
-    val selectedCategory: Category = Category.ALL,
+    val selectedCategory: Category = Category.NOT_SELECTED,
     val selectedCity: String? = null,
     val posts: List<Post> = emptyList(),
     val error: String? = null,
@@ -144,17 +155,23 @@ data class PostsState(
 ) {
 
     val filteredPosts: List<Post>
-        get() = posts.filter { post ->
-            val equalQuery = query.isBlank() ||
-                post.title.contains(query, ignoreCase = true)
+        get() {
+            val cityMarker = selectedCity
+                ?.substringBeforeLast(",")
+                ?.trim()
+                ?.takeIf { it.isNotBlank() }
 
-            val equalCity = selectedCity == null ||
-                post.address.substringBefore(",").trim()
-                    .equals(selectedCity.substringBefore(",").trim(), ignoreCase = true)
+            return posts.filter { post ->
+                val equalQuery = query.isBlank() ||
+                    post.title.contains(query, ignoreCase = true)
 
-            val equalCategory = selectedCategory == Category.ALL ||
-                post.category == selectedCategory.text
+                val equalCity = cityMarker == null ||
+                    post.address.contains(cityMarker, ignoreCase = true)
 
-            equalQuery && equalCity && equalCategory
+                val equalCategory = selectedCategory == Category.NOT_SELECTED ||
+                        post.category == selectedCategory.text
+
+                equalQuery && equalCity && equalCategory
+            }
         }
 }

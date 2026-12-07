@@ -11,9 +11,11 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.dorox.pinapp.presentation.screen.posts.PostsScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -26,7 +28,8 @@ fun NavGraph(
     profileScreenContent: @Composable () -> Unit,
     createPostScreenContent: @Composable () -> Unit,
     authScreenContent: @Composable () -> Unit,
-    userPostsScreenContent: @Composable () -> Unit
+    userPostsScreenContent: @Composable () -> Unit,
+    editPostScreenContent: @Composable () -> Unit
 ) {
 
 
@@ -52,6 +55,16 @@ fun NavGraph(
             createPostScreenContent()
         }
 
+        composable(
+            route = Screen.EditPost.route,
+            arguments = listOf(navArgument("postId") {
+                type = NavType.StringType
+            }),
+            enterTransition = { fadeIn()},
+            exitTransition = { fadeOut()}
+        ) {
+            editPostScreenContent()
+        }
 
         composable(
             route = Screen.Map.route,
@@ -78,7 +91,8 @@ fun NavGraph(
 
         composable(
             route = Screen.UserPosts.route,
-
+            enterTransition = { fadeIn()  },
+            exitTransition = { fadeOut()  }
             ) {
             userPostsScreenContent()
         }
@@ -94,4 +108,7 @@ sealed class Screen(val route: String) {
     object Profile : Screen("profile")
     object Auth : Screen("auth")
     object UserPosts : Screen("user_posts")
+    object EditPost : Screen("edit_post/{postId}") {
+        fun createRoute(postId: String) = "edit_post/$postId"
+    }
 }

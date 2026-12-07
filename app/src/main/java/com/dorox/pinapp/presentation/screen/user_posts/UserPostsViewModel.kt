@@ -121,12 +121,12 @@ class UserPostsViewModel @Inject constructor(
             is UserPostsCommand.DeletePost ->
                 deletePost(postId = command.postId, imageUrl = command.imageUrl)
 
-            is UserPostsCommand.EditPost ->
-                viewModelScope.launch {
-                    _state.update {
-                        it.copy(editedPostId = command.postId)
-                    }
-                }
+//            is UserPostsCommand.EditPost ->
+//                viewModelScope.launch {
+//                    _state.update {
+//                        it.copy(editedPostId = command.postId)
+//                    }
+//                }
         }
     }
 }
@@ -134,7 +134,7 @@ class UserPostsViewModel @Inject constructor(
 sealed interface UserPostsCommand {
 
     data class DeletePost(val postId: String, val imageUrl: String) : UserPostsCommand
-    data class EditPost(val postId: String) : UserPostsCommand
+    //data class EditPost(val postId: String) : UserPostsCommand
 
 }
 

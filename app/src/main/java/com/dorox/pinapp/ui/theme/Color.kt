@@ -49,8 +49,22 @@ val Red150 = Color(0xFFFDE5DF)
 val Red200 = Color(0xFFdc0505)
 val Red300 = Color(0xFF913f16)
 
-
-
 val Blue50 = Color(0xFF41A0F2)
 
+// Базовые цвета (из логотипа)
+val PrimaryOrange = Color(0xFFF78A06)
+val DeepBrown     = Color(0xFFA84B14)
+val WarmYellow    = Color(0xFFFFC400)
 
+// оттенки для категорий
+val Terracotta    = Color(0xFFD95E28)
+val Copper        = Color(0xFFC97A3B)
+val SandGold      = Color(0xFFE6A84E)
+val Rust          = Color(0xFFB34A21)
+val Amber         = Color(0xFFF2B134)
+
+// --- Нейтральные ---
+val DarkUmber     = Color(0xFF6B3410)
+val SoftBrown     = Color(0xFFD4A373)
+val LightCream    = Color(0xFFFEF4E2)
+val OffWhite      = Color(0xFFFFFBF5)
