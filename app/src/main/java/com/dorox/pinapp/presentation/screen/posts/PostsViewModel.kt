@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.dorox.pinapp.data.repository.CityRepositoryImpl
 import com.dorox.pinapp.domain.entity.Category
 import com.dorox.pinapp.domain.entity.Post
+import com.dorox.pinapp.domain.entity.Status
 import com.dorox.pinapp.domain.usecase.GetAllPostsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -103,6 +104,13 @@ class PostsViewModel @Inject constructor(
                     }
                 }
 
+            is PostsCommand.SelectStatus ->
+                viewModelScope.launch {
+                    _state.update {
+                        it.copy(selectedStatus = command.status)
+                    }
+                }
+
             is PostsCommand.SelectCity -> {
                 _state.update {
                     it.copy(selectedCity = command.city)
@@ -127,6 +135,12 @@ class PostsViewModel @Inject constructor(
                 }
             }
 
+            PostsCommand.ClearStatus -> {
+                _state.update {
+                    it.copy(selectedStatus = Status.NOT_SELECTED)
+                }
+            }
+
             PostsCommand.RefreshPosts -> {
                 refreshPosts()
             }
@@ -138,21 +152,42 @@ sealed interface PostsCommand {
 
     data class InputSearchQuery(val query: String) : PostsCommand
     data class SelectCategory(val category: Category) : PostsCommand
+    data class SelectStatus(val status: Status): PostsCommand
     data class SelectCity(val city: String): PostsCommand
     data object RefreshPosts : PostsCommand
     data object ClearCity: PostsCommand
     data object ClearQuery: PostsCommand
     data object ClearCategory: PostsCommand
+    data object ClearStatus: PostsCommand
 }
 
 data class PostsState(
     val query: String = "",
     val selectedCategory: Category = Category.NOT_SELECTED,
+    val selectedStatus: Status = Status.NOT_SELECTED,
     val selectedCity: String? = null,
     val posts: List<Post> = emptyList(),
     val error: String? = null,
     val isLoading: Boolean = false
 ) {
+
+    val cityDisplayText: String
+        get() = selectedCity?.substringBefore(",")?.trim().orEmpty().ifBlank { "Регион" }
+
+    val isCitySelected: Boolean
+        get() = selectedCity != null
+
+    val categoryDisplayText: String
+        get() = selectedCategory.text.ifBlank{ "Категория" }
+
+    val isCategorySelected: Boolean
+        get() = selectedCategory != Category.NOT_SELECTED
+
+    val statusDisplayText: String
+        get() = selectedStatus.text.ifBlank { "Статус" }
+
+    val isStatusSelected: Boolean
+        get() = selectedStatus != Status.NOT_SELECTED
 
     val filteredPosts: List<Post>
         get() {
@@ -171,7 +206,11 @@ data class PostsState(
                 val equalCategory = selectedCategory == Category.NOT_SELECTED ||
                         post.category == selectedCategory.text
 
-                equalQuery && equalCity && equalCategory
+                val equalStatus = selectedStatus == Status.NOT_SELECTED ||
+                        post.status == selectedStatus.text
+
+                equalQuery && equalCity && equalCategory && equalStatus
             }
         }
+
 }

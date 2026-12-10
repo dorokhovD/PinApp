@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -60,7 +59,7 @@ fun CreatePostScreen(
 
     val suggestionsState by viewModel.suggestionsState.collectAsState()
 
-    val categories = Category.entries.filter {
+    val categoryList = Category.entries.filter {
         it != Category.NOT_SELECTED
     }.toList()
 
@@ -130,7 +129,7 @@ fun CreatePostScreen(
                         onSelectCategoryClick = {
                             viewModel.processCommand(command = CreatePostCommand.SelectCategory(it))
                         },
-                        categories = categories,
+                        categoryList = categoryList,
                         selectedChipCategory = selectedChipCategory
                     )
 
@@ -215,8 +214,7 @@ fun CreatePostScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     CustomOutlinedTextField(
-                        modifier = Modifier
-                            .heightIn(min = 120.dp),
+                        //modifier = Modifier,
                         value = currentState.description,
                         placeholderText = "Особые приметы, размер, цвет",
                         onValueChange = {

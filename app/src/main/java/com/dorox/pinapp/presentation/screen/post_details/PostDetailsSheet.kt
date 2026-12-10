@@ -51,6 +51,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -97,6 +98,7 @@ import kotlinx.coroutines.launch
 import me.saket.telephoto.zoomable.coil3.ZoomableAsyncImage
 import kotlin.math.abs
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -105,7 +107,7 @@ fun PostDetailsSheet(
     viewModel: PostDetailsViewModel = hiltViewModel(),
 ) {
 
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val currentPost = state.post
 
     val showFullScreenImage = remember { mutableStateOf(false) }
@@ -367,46 +369,54 @@ fun FullScreenImage(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = Gray500)
-                .pointerInput(Unit) {
-                    detectDragGestures(
-                        onDragEnd = {
-                            if (abs(offsetY) > threshold)
-                                onDismiss()
-                            offsetY = 0f
-                        }
-                    ) { change, dragAmount ->
-                        offsetY += dragAmount.y
-                        change.consume()
-                    }
-                }
-
+                .blur(24.dp)
         ) {
-            ZoomableAsyncImage(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer {
-                        translationY = offsetY
-                    },
-                model = imageUrl,
-                //state = imageState,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-            )
+                    //.blur(50.dp)
+                    //.background(color = Gray500)
+                    .pointerInput(Unit) {
+                        detectDragGestures(
+                            onDragEnd = {
+                                if (abs(offsetY) > threshold)
+                                    onDismiss()
+                                offsetY = 0f
+                            }
+                        ) { change, dragAmount ->
+                            offsetY += dragAmount.y
+                            change.consume()
+                        }
+                    }
 
-            IconButton(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(16.dp),
-                onClick = onDismiss
             ) {
-                Icon(
-                    imageVector = ImageVector.vectorResource(R.drawable.ic_clear),
+                ZoomableAsyncImage(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            translationY = offsetY
+                        },
+                    model = imageUrl,
+                    //state = imageState,
                     contentDescription = null,
-                    tint = White100
+                    contentScale = ContentScale.Fit,
                 )
+
+                IconButton(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(16.dp),
+                    onClick = onDismiss
+                ) {
+                    Icon(
+                        imageVector = ImageVector.vectorResource(R.drawable.ic_clear),
+                        contentDescription = null,
+                        tint = White100
+                    )
+                }
             }
         }
+
     }
 }
 private suspend fun copyTextToClipboard(context: Context, text: String, clipboard: Clipboard) {

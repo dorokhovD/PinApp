@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -48,8 +47,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -66,7 +63,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.dorox.pinapp.R
@@ -253,7 +249,7 @@ fun SelectStatusSegmentedButtons(
     selectedButtonStatus: Status
 ) {
     //var selectedStatus by remember { mutableStateOf(Status.NOT_SELECTED) }
-    val statuses = Status.entries.filter { it != Status.NOT_SELECTED }.toList()
+    val statusList = Status.entries.filter { it != Status.NOT_SELECTED }.toList()
 
     SingleChoiceSegmentedButtonRow(
         modifier = Modifier
@@ -261,7 +257,7 @@ fun SelectStatusSegmentedButtons(
             .padding(horizontal = 16.dp),
         space = (-8).dp
     ) {
-        statuses.forEach { status ->
+        statusList.forEach { status ->
             SegmentedButton(
                 modifier = modifier
                     .height(56.dp),
@@ -308,7 +304,7 @@ fun SelectCategoryFilterChips(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     onSelectCategoryClick: (Category) -> Unit,
-    categories: List<Category>,
+    categoryList: List<Category>,
     selectedChipCategory: Category
 ) {
 
@@ -320,7 +316,7 @@ fun SelectCategoryFilterChips(
         verticalAlignment = Alignment.Top,
         contentPadding = contentPadding
     ) {
-        categories.forEach { category ->
+        categoryList.forEach { category ->
             item {
                 FilterChip(
                     selected = selectedChipCategory == category,
@@ -351,7 +347,7 @@ fun SelectCategoryFilterChips(
                     colors = filterChipColors(
                         containerColor = White100,
                         selectedContainerColor = Orange300,
-                        iconColor = Gray550,
+                        iconColor = Gray500,
                         selectedLeadingIconColor = White100,
                         selectedLabelColor = White100,
                         labelColor = Gray500
@@ -737,6 +733,5 @@ fun BottomAppBarWithButton(
                 )
             }
         }
-
     }
 }

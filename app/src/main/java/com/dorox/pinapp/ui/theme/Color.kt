@@ -34,6 +34,7 @@ val Orange10 = Color(0xFFFFF9F2)
 val Orange50 = Color(0xFFFFF5E7) // new
 val Orange100 = Color(0xFFfef2ca) // new
 val Orange200 = Color(0xFFF39D2C) // new
+val Orange250 = Color(0xFFA95532)
 val Orange300 = Color(0xFFAF3D00) // new
 val Orange400 = Color(0xFFAF5F00) // new
 
@@ -51,7 +52,7 @@ val Red300 = Color(0xFF913f16)
 
 val Blue50 = Color(0xFF41A0F2)
 
-// Базовые цвета (из логотипа)
+// цвета из логотипа
 val PrimaryOrange = Color(0xFFF78A06)
 val DeepBrown     = Color(0xFFA84B14)
 val WarmYellow    = Color(0xFFFFC400)

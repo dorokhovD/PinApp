@@ -4,27 +4,18 @@ package com.dorox.pinapp.presentation.screen.editing
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -37,24 +28,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.max
-import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import coil3.compose.AsyncImage
 import com.dorox.pinapp.R
 import com.dorox.pinapp.domain.entity.Category
 import com.dorox.pinapp.domain.entity.Status
@@ -63,9 +43,6 @@ import com.dorox.pinapp.ui.theme.AddImageBox
 import com.dorox.pinapp.ui.theme.BottomAppBarWithButton
 import com.dorox.pinapp.ui.theme.CustomOutlinedTextField
 import com.dorox.pinapp.ui.theme.CustomScreenTopAppBar
-import com.dorox.pinapp.ui.theme.CustomTextButton
-import com.dorox.pinapp.ui.theme.Gray150
-import com.dorox.pinapp.ui.theme.Gray500
 import com.dorox.pinapp.ui.theme.LabelText
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
@@ -85,7 +62,7 @@ fun EditPostScreen(
 
     val suggestionsState by viewModel.suggestionsState.collectAsState()
 
-    val categories = Category.entries.filter {
+    val categoryList = Category.entries.filter {
         it != Category.NOT_SELECTED
     }.toList()
 
@@ -101,11 +78,11 @@ fun EditPostScreen(
     when (val currentState = state.value) {
         is EditPostState.Editing -> {
 
-            val selectedChipCategory = Category.entries.first { it.text == currentState.post.category}
+            val selectedChipCategory = Category.entries.first { it.text == currentState.post.category }
 
             val selectedButtonStatus = Status.entries.first {it.text == currentState.post.status }
 
-            val previewSource: Any? = when {
+            val previewImage: Any? = when {
                 currentState.newImageUri != null -> currentState.newImageUri
                 currentState.imageDeleted -> null
                 currentState.initialImageUrl.isNotBlank() -> currentState.initialImageUrl
@@ -155,7 +132,7 @@ fun EditPostScreen(
                         onSelectCategoryClick = {
                             viewModel.processCommand(command = SelectCategory(it))
                         },
-                        categories = categories,
+                        categoryList = categoryList,
                         selectedChipCategory = selectedChipCategory
                     )
 
@@ -266,7 +243,7 @@ fun EditPostScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    if (previewSource == null) {
+                    if (previewImage == null) {
                         AddImageBox(
                             onAddImageClick = {
                                 imagePicker.launch("image/*")
@@ -275,7 +252,7 @@ fun EditPostScreen(
                         )
                     } else {
                         ShowImageBox(
-                            imageUrl = previewSource.toString(),
+                            imageUrl = previewImage.toString(),
                             onDeleteImageClick = {
                                 viewModel.processCommand(DeleteImage)
                             }
@@ -318,17 +295,13 @@ fun EditPostScreen(
 
         EditPostState.Initial -> {}
         is EditPostState.Error -> {
-            Scaffold(
-
-            ) {
+            Scaffold() {
                 Box(
                     modifier = Modifier.padding(it)
                 ) {
                     Text(text = currentState.message)
                 }
             }
-
         }
-
     }
 }

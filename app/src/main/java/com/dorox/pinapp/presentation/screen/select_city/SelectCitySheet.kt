@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dorox.pinapp.R
 import com.dorox.pinapp.ui.theme.CustomOutlinedTextField
+import com.dorox.pinapp.ui.theme.DarkUmber
 import com.dorox.pinapp.ui.theme.DeepBrown
 import com.dorox.pinapp.ui.theme.LoadingIndicator
 import com.dorox.pinapp.ui.theme.Orange300
@@ -57,7 +58,7 @@ fun SelectCitySheet(
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.ic_search),
                     contentDescription = null,
-                    tint = Orange300
+                    tint = DarkUmber
                 )
             }
         )
@@ -95,11 +96,11 @@ fun SelectCitySheet(
                             .padding(16.dp),
                         text = city,
                         maxLines = 2,
-                        color = DeepBrown
+                        color = DarkUmber
                     )
                     HorizontalDivider(
                         modifier = Modifier,
-                        color = Orange5, thickness = 2.dp
+                        color = Orange5, thickness = 1.dp
                     )
 
                 }
