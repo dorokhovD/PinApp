@@ -1,7 +1,6 @@
 package com.dorox.pinapp.presentation.screen.editing
 
 import android.net.Uri
-import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,10 +8,9 @@ import com.dorox.pinapp.data.remote.Suggestion
 import com.dorox.pinapp.domain.entity.Category
 import com.dorox.pinapp.domain.entity.Post
 import com.dorox.pinapp.domain.entity.Status
-import com.dorox.pinapp.domain.usecase.CreatePostUseCase
 import com.dorox.pinapp.domain.usecase.EditPostUseCase
 import com.dorox.pinapp.domain.usecase.GetPostDetailsUseCase
-import com.dorox.pinapp.domain.usecase.GetSuggestionUseCase
+import com.dorox.pinapp.domain.usecase.GetAddressesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -28,7 +26,7 @@ import kotlin.time.Duration.Companion.milliseconds
 class EditPostViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val editPostUseCase: EditPostUseCase,
-    private val getSuggestionUseCase: GetSuggestionUseCase,
+    private val getAddressesUseCase: GetAddressesUseCase,
     private val getPostDetailsUseCase: GetPostDetailsUseCase
 )  : ViewModel() {
 
@@ -156,7 +154,7 @@ class EditPostViewModel @Inject constructor(
 
                 suggestJob = viewModelScope.launch {
                     delay(300.milliseconds)
-                    val result = getSuggestionUseCase(query = command.address)
+                    val result = getAddressesUseCase(query = command.address)
                     _suggestionsState.value = result
                 }
             }

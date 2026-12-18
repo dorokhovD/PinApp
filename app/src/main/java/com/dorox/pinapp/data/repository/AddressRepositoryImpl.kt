@@ -13,7 +13,7 @@ import javax.inject.Inject
 class AddressRepositoryImpl @Inject constructor(
     private val api: AddressApiService
 ): AddressRepository {
-    override suspend fun suggest(query: String): List<Suggestion> {
+    override suspend fun getAddresses(query: String): List<Suggestion> {
         val token = "Token ${BuildConfig.ADDRESS_API_KEY}"
 
         val result = api.suggestAddress(token = token, request = DaDataRequest(query))

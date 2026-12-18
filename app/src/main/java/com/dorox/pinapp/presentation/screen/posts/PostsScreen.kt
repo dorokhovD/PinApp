@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -56,7 +56,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
@@ -83,17 +82,12 @@ import com.dorox.pinapp.ui.theme.Black100
 import com.dorox.pinapp.ui.theme.CategoryColorPairs
 import com.dorox.pinapp.ui.theme.CustomErrorDialog
 import com.dorox.pinapp.ui.theme.CustomOutlinedTextField
-import com.dorox.pinapp.ui.theme.DarkUmber
-import com.dorox.pinapp.ui.theme.DeepBrown
 import com.dorox.pinapp.ui.theme.ErrorButton
 import com.dorox.pinapp.ui.theme.Gray500
 import com.dorox.pinapp.ui.theme.Gray550
-import com.dorox.pinapp.ui.theme.Green100
 import com.dorox.pinapp.ui.theme.Green200
-import com.dorox.pinapp.ui.theme.LoadingIndicator
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
-import com.dorox.pinapp.ui.theme.Red100
 import com.dorox.pinapp.ui.theme.Red200
 import com.dorox.pinapp.ui.theme.TextBoxWithStartIcon
 import com.dorox.pinapp.ui.theme.White100
@@ -128,22 +122,25 @@ fun PostsScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val listState = rememberLazyListState()
 
+    val showSkeleton = state.isLoading && state.posts.isEmpty()
+    val showPosts = state.posts.isNotEmpty()
+    val showError = state.error != null && state.posts.isEmpty()
+
+    val filteredPosts = remember(
+        state.posts,
+        state.query,
+        state.selectedCity,
+        state.selectedCategory,
+        state.selectedStatus
+    ) {
+        state.filteredPosts
+    }
+
     LaunchedEffect(postDetailsState.error) {
         if (postDetailsState.error != null) {
             showErrorDialog = true
         }
     }
-//    LaunchedEffect(Unit) {
-//        navController.currentBackStackEntry
-//            ?.savedStateHandle
-//            ?.getStateFlow("scrollToTop", false)
-//            ?.collect { isScrolled ->
-//                if (isScrolled) {
-//                    listState.animateScrollToItem(0)
-//                    navController.currentBackStackEntry?.savedStateHandle?.set("scrollToTop", false)
-//                }
-//            }
-//    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -179,21 +176,20 @@ fun PostsScreen(
 
     ) { innerPadding ->
 
+
         Column(
             modifier = Modifier.fillMaxSize()
                 .padding(innerPadding)
         ) {
 
             LazyRow(
-                modifier = Modifier
-
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.Top,
+                verticalAlignment = Alignment.CenterVertically,
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
             ) {
                 item {
                     SelectButton(
-                        modifier = Modifier.wrapContentWidth(),
+                        modifier = Modifier.weight(1f),
                         onButtonClick = {
                             showBottomSheetSelectCity = true
                         },
@@ -252,19 +248,31 @@ fun PostsScreen(
                 }
             ) {
 
-                if (state.isLoading && state.posts.isEmpty()) {
-                    LoadingIndicator()
+                when {
+                    showSkeleton -> {}
+                    showPosts -> {}
+                    showError -> {
+                        ErrorButton(
+                            errorText = state.error.toString(),
+                            onRefreshButtonClick = {
+                                postsViewModel.processCommand(PostsCommand.RefreshPosts)
+                            }
+                        )
+                    }
                 }
+//                if (state.isLoading && state.posts.isEmpty()) {
+//                    LoadingIndicator()
+//                }
 
 
-                if (state.error != null && state.posts.isEmpty()) {
-                    ErrorButton(
-                        errorText = state.error.toString(),
-                        onRefreshButtonClick = {
-                            postsViewModel.processCommand(PostsCommand.RefreshPosts)
-                        }
-                    )
-                }
+//                if (state.error != null && state.posts.isEmpty()) {
+//                    ErrorButton(
+//                        errorText = state.error.toString(),
+//                        onRefreshButtonClick = {
+//                            postsViewModel.processCommand(PostsCommand.RefreshPosts)
+//                        }
+//                    )
+//                }
 
                 LazyColumn(
                     modifier = Modifier
@@ -283,11 +291,11 @@ fun PostsScreen(
                         }
                     }
                     items(
-                        items = state.filteredPosts,
+                        items = filteredPosts,
                         key = { it.postId }
                     ) { post ->
                         PostCard(
-                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
                             onPostClick = {
                                 postDetailsViewModel.loadPostDetails(post.postId)
                                 if (!showErrorDialog) {
@@ -357,7 +365,7 @@ fun PostsScreen(
                         onDismissRequest = {
                             showBottomSheetSelectCategory = false
                         },
-                        containerColor = Orange5,
+                        containerColor = White100,
                         sheetState = bottomSheetState,
                         contentWindowInsets = { WindowInsets.systemBars.only(WindowInsetsSides.Bottom) }
                     ) {
@@ -374,7 +382,7 @@ fun PostsScreen(
                         onDismissRequest = {
                             showBottomSheetSelectStatus = false
                         },
-                        containerColor = Orange5,
+                        containerColor = White100,
                         sheetState = bottomSheetState,
                         contentWindowInsets = { WindowInsets.systemBars.only(WindowInsetsSides.Bottom) }
                     ) {
@@ -471,18 +479,14 @@ private fun SelectStatusSheet(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(color = White100)
+
     ) {
-        statusList.forEach { status ->
+
+        statusList.forEachIndexed { index, status ->
 
             //val boxColor = selectSheetColors(selectedItem == status)
             Box(
-                modifier = Modifier.fillMaxWidth()
-                    //.clip(RoundedCornerShape(24.dp))
-                    //.background(color = boxColor.background)
-
+                modifier = Modifier
                     .clickable {
                         onSelectStatusClick(status)
                     },
@@ -492,11 +496,12 @@ private fun SelectStatusSheet(
                         .fillMaxWidth()
                         .padding(vertical = 16.dp, horizontal = 16.dp),
                     text = status.text,
-                    color = DarkUmber
+                    //color = DarkUmber
                 )
             }
-
+            if (index != statusList.size - 1)
             HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
                 color = Orange5,
                 thickness = 2.dp
             )
@@ -513,24 +518,15 @@ private fun SelectCategorySheet(
     }.toList()
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            //.clip(RoundedCornerShape(24.dp))
-//            .background(
-//                color = White100,
-//            ),
+        modifier = Modifier.fillMaxWidth()
+
     ) {
         itemsIndexed(
             items = categoryList,
         ) {index, category ->
-           Card(
-                modifier = Modifier.clip(RoundedCornerShape(16.dp)),
-               colors = CardDefaults.cardColors(containerColor = White100)
-            ) {
+           Box() {
                 Row(
                     modifier = Modifier
-                        //.clip(RoundedCornerShape(16.dp))
                         .clickable {
                             onSelectCategoryClick(category)
                         },
@@ -542,7 +538,7 @@ private fun SelectCategorySheet(
                         Box(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                                 .clip(RoundedCornerShape(24.dp))
-                                .size(42.dp)
+                                .size(40.dp)
                                 .background(color = colorPair.background),
                             contentAlignment = Alignment.Center
                         ) {
@@ -560,17 +556,17 @@ private fun SelectCategorySheet(
                             .padding(vertical = 16.dp),
                         text = category.text,
                         maxLines = 1,
-                        color = DarkUmber
+                        color = Gray550
                     )
                 }
             }
 
-
+            if (index != categoryList.size - 1)
             HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
                 color = Orange5,
-                thickness = 4.dp
+                thickness = 2.dp
             )
-
         }
     }
 }
@@ -650,7 +646,7 @@ private fun PostCard(
             .clickable {
                 onPostClick()
             },
-        elevation = CardDefaults.cardElevation(0.5.dp),
+        elevation = CardDefaults.cardElevation(4.dp),
         colors = CardDefaults.cardColors(
             containerColor = White100
         ),
@@ -671,10 +667,6 @@ private fun PostCard(
                         .fillMaxWidth(),
                     horizontalArrangement = Arrangement.Start,
                 ) {
-                    val statusBackgroundColor =
-                        if (post.status == Status.FOUND.text) Green100
-                        else Red100
-
                     val statusTextColor =
                         if (post.status == Status.FOUND.text) Green200
                         else Red200

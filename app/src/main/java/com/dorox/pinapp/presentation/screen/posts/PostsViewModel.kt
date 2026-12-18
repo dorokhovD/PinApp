@@ -2,7 +2,6 @@ package com.dorox.pinapp.presentation.screen.posts
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.dorox.pinapp.data.repository.CityRepositoryImpl
 import com.dorox.pinapp.domain.entity.Category
 import com.dorox.pinapp.domain.entity.Post
 import com.dorox.pinapp.domain.entity.Status
@@ -13,8 +12,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.collections.filter
-import kotlin.text.category
 
 @HiltViewModel
 class PostsViewModel @Inject constructor(
@@ -23,8 +20,6 @@ class PostsViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(PostsState())
     val state = _state.asStateFlow()
-
-    private val query = MutableStateFlow("")
 
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing = _isRefreshing.asStateFlow()

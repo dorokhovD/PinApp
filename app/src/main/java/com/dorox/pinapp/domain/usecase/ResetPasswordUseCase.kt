@@ -7,7 +7,7 @@ class ResetPasswordUseCase @Inject constructor(
     private val repository: AuthRepository
 ) {
 
-    suspend operator fun invoke(email: String) {
+    suspend operator fun invoke(email: String): String {
         return repository.resetPassword(email = email)
     }
 }

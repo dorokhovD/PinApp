@@ -68,7 +68,6 @@ import coil3.compose.AsyncImage
 import com.dorox.pinapp.R
 import com.dorox.pinapp.domain.entity.Category
 import com.dorox.pinapp.domain.entity.Status
-import kotlin.collections.forEach
 
 
 @Composable
@@ -455,6 +454,7 @@ fun CustomAlertDialog(
     modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     title: String,
+    text: String,
     onConfirmClick: () -> Unit,
     onCancelClick: () -> Unit
 ) {
@@ -469,14 +469,21 @@ fun CustomAlertDialog(
             shape = RoundedCornerShape(24.dp),
             tonalElevation = AlertDialogDefaults.TonalElevation
         ) {
-            Column(modifier = Modifier.padding(24.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
 
                 Text(
                     text = title,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+
+                Spacer(Modifier.height(16.dp))
+
+                Text(
+                    text = text,
                     style = MaterialTheme.typography.bodyMedium
                 )
 
-                Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.height(16.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -564,7 +571,7 @@ fun ErrorButton(
             .fillMaxWidth(),
         contentAlignment = Alignment.Center
     ) {
-        Column() {
+        Column {
             Text(text = errorText)
 
             Spacer(Modifier.height(8.dp))

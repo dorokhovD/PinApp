@@ -22,6 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,10 +46,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dorox.pinapp.R
 import com.dorox.pinapp.ui.theme.CustomAlertDialog
 import com.dorox.pinapp.ui.theme.CustomTextButton
-import com.dorox.pinapp.ui.theme.TextBoxWithStartAndEndIcons
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
-import com.dorox.pinapp.ui.theme.Orange50
+import com.dorox.pinapp.ui.theme.Red200
+import com.dorox.pinapp.ui.theme.Red300
+import com.dorox.pinapp.ui.theme.TextBoxWithStartAndEndIcons
 import com.dorox.pinapp.ui.theme.White100
 
 @Composable
@@ -78,14 +80,19 @@ fun ProfileScreen(
                 actions = {
                     if (state.value is ProfileState.Authorized) {
                         IconButton(
+                            modifier = Modifier.padding(4.dp),
                             onClick = {
                                 openDialog.value = true
                             },
-                            shape = CircleShape
+                            shape = RoundedCornerShape(12.dp),
+                            colors = IconButtonDefaults.iconButtonColors(
+                                containerColor = Red200.copy(alpha = 0.15f)
+                            )
                         ) {
                             Icon(
                                 imageVector = ImageVector.vectorResource(R.drawable.ic_logout),
-                                contentDescription = null
+                                contentDescription = null,
+                                tint = Red300
                             )
                         }
                     }
@@ -100,7 +107,8 @@ fun ProfileScreen(
                 onDismissRequest = {
                     openDialog.value = false
                 },
-                title = "Вы действительно хотите выйти из учетной записи?",
+                title = "Выход",
+                text = "Вы действительно хотите выйти из учетной записи?",
                 onCancelClick = {
                     openDialog.value = false
                 },

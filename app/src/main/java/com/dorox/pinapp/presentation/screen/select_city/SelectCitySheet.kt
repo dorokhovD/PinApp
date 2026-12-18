@@ -22,15 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dorox.pinapp.R
 import com.dorox.pinapp.ui.theme.CustomOutlinedTextField
 import com.dorox.pinapp.ui.theme.DarkUmber
-import com.dorox.pinapp.ui.theme.DeepBrown
+import com.dorox.pinapp.ui.theme.Gray550
 import com.dorox.pinapp.ui.theme.LoadingIndicator
-import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
 import com.dorox.pinapp.ui.theme.White100
 
@@ -46,27 +44,34 @@ fun SelectCitySheet(
         modifier = Modifier
             .fillMaxWidth().fillMaxHeight(0.95f)
     ) {
-        CustomOutlinedTextField(
-            value = state.query,
-            label = {
-                Text("Название города")
-            },
-            onValueChange = {
-                viewModel.onQueryChange(it)
-            },
-            leadingIcon = {
-                Icon(
-                    imageVector = ImageVector.vectorResource(R.drawable.ic_search),
-                    contentDescription = null,
-                    tint = DarkUmber
-                )
-            }
-        )
-        Spacer(Modifier.height(8.dp))
+        Box(
+            modifier = Modifier.padding(bottom = 16.dp).background(color = Orange5)
+        ) {
+            CustomOutlinedTextField(
+                value = state.query,
+                label = {
+                    Text("Название города")
+                },
+                onValueChange = {
+                    viewModel.onQueryChange(it)
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = ImageVector.vectorResource(R.drawable.ic_search),
+                        contentDescription = null,
+                        tint = DarkUmber
+                    )
+                }
+            )
+
+            //Spacer(Modifier.height(16.dp))
+        }
+
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
+                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .weight(1f)
         ) {
             if (state.isLoading) {
@@ -76,7 +81,6 @@ fun SelectCitySheet(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
                     .background(
                         color = White100,
                         shape = RoundedCornerShape(24.dp)
@@ -96,11 +100,12 @@ fun SelectCitySheet(
                             .padding(16.dp),
                         text = city,
                         maxLines = 2,
-                        color = DarkUmber
+                        color = Gray550
                     )
                     HorizontalDivider(
-                        modifier = Modifier,
-                        color = Orange5, thickness = 1.dp
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = Orange5,
+                        thickness = 2.dp
                     )
 
                 }

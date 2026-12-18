@@ -48,6 +48,9 @@ class FireBaseAuthRepository @Inject constructor(
 
     // Вход в учетную запись
     override suspend fun signIn(email: String, password: String): String {
+
+        //if (email.isEmpty() || password.isEmpty()) throw AuthException.Unknown("Заполните все поля")
+
         return try {
             val result = auth.signInWithEmailAndPassword(email, password).await()
             val user = result.user ?: throw AuthException.Unknown("User не получен")
@@ -57,7 +60,10 @@ class FireBaseAuthRepository @Inject constructor(
         } catch (e: FirebaseAuthInvalidUserException) {
             throw AuthException.UserNotFound()
         } catch (e: Exception) {
-            throw Exception("Ошибка при входе: ${e.message}", e)
+            if (email.isEmpty() || password.isEmpty())
+                throw AuthException.Unknown("Ошибка при входе: Заполните все поля")
+            else
+                throw Exception("Ошибка при входе: ${e.message}", e)
         }
     }
 
@@ -91,12 +97,22 @@ class FireBaseAuthRepository @Inject constructor(
         } catch (e: FirebaseAuthInvalidCredentialsException) {
             throw AuthException.InvalidCredentials()
         } catch (e: Exception) {
-            throw AuthException.Unknown("Ошибка при регистрации: ${e.message}")
+            if (email.isEmpty() || password.isEmpty() || displayName.isEmpty())
+                throw AuthException.Unknown("Ошибка при входе: Заполните все поля")
+            else
+                throw AuthException.Unknown("Ошибка при регистрации: ${e.message}")
         }
     }
 
-    override suspend fun resetPassword(email: String) {
-        auth.sendPasswordResetEmail(email).await()
+    override suspend fun resetPassword(email: String): String {
+        return try {
+            auth.sendPasswordResetEmail(email).await()
+        } catch (e: Exception) {
+            if (email.isEmpty())
+                throw AuthException.Unknown("Ошибка при входе: Заполните все поля")
+            else
+                throw AuthException.Unknown("Ошибка при попытке восстановления пароля: ${e.message}")
+        }.toString()
     }
 
     // Проверка на анонимного пользователя

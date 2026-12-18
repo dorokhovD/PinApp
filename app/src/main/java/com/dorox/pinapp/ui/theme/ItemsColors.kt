@@ -9,14 +9,14 @@ data class CategoryColorPair(
 )
 
 val CategoryColorPairs = listOf(
-    CategoryColorPair(PrimaryOrange, PrimaryOrange.copy(alpha = 0.20f)),
-    CategoryColorPair(DeepBrown, DeepBrown.copy(alpha = 0.20f)),
-    CategoryColorPair(WarmYellow, WarmYellow.copy(alpha = 0.20f)),
-    CategoryColorPair(Terracotta, Terracotta.copy(alpha = 0.20f)),
-    CategoryColorPair(Copper, Copper.copy(alpha = 0.20f)),
-    CategoryColorPair(SandGold, SandGold.copy(alpha = 0.20f)),
-    CategoryColorPair(Rust,Rust.copy(alpha = 0.20f)),
-    CategoryColorPair(Amber,Amber.copy(alpha = 0.20f)),
+    CategoryColorPair(PrimaryOrange, PrimaryOrange.copy(alpha = 0.2f)),
+    CategoryColorPair(DeepBrown, DeepBrown.copy(alpha = 0.2f)),
+    CategoryColorPair(WarmYellow, WarmYellow.copy(alpha = 0.2f)),
+    CategoryColorPair(Terracotta, Terracotta.copy(alpha = 0.2f)),
+    CategoryColorPair(Copper, Copper.copy(alpha = 0.2f)),
+    CategoryColorPair(SandGold, SandGold.copy(alpha = 0.2f)),
+    CategoryColorPair(Rust,Rust.copy(alpha = 0.2f)),
+    CategoryColorPair(Amber,Amber.copy(alpha = 0.2f)),
 )
 
 data class SelectButtonColors(

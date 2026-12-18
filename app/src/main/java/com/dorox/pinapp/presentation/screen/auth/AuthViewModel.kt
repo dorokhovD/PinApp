@@ -190,6 +190,10 @@ sealed interface AuthState {
         val email: String = "",
         val password: String = ""
     ) : AuthState
+//    {
+//
+//        val is
+//    }
 
 
     data class Authorization(

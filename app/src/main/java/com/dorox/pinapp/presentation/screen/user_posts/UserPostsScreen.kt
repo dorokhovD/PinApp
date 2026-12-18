@@ -56,7 +56,6 @@ import com.dorox.pinapp.ui.theme.Blue50
 import com.dorox.pinapp.ui.theme.CustomAlertDialog
 import com.dorox.pinapp.ui.theme.CustomTextButton
 import com.dorox.pinapp.ui.theme.ErrorButton
-import com.dorox.pinapp.ui.theme.Gray150
 import com.dorox.pinapp.ui.theme.Gray200
 import com.dorox.pinapp.ui.theme.Gray500
 import com.dorox.pinapp.ui.theme.Gray550
@@ -65,7 +64,6 @@ import com.dorox.pinapp.ui.theme.LoadingIndicator
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
 import com.dorox.pinapp.ui.theme.Red200
-import com.dorox.pinapp.ui.theme.ShowImageBox
 import com.dorox.pinapp.ui.theme.TextBoxWithStartIcon
 import com.dorox.pinapp.ui.theme.White100
 
@@ -116,7 +114,8 @@ fun UsersPostsScreen(
                 onDismissRequest = {
                     openDialog = false
                 },
-                title = "Вы действительно хотите удалить выбранное объявление?",
+                title = "Удаление",
+                text = "Вы действительно хотите удалить выбранное объявление?",
                 onCancelClick = {
                     openDialog = false
                 },
@@ -357,7 +356,8 @@ private fun UserPostCard(
         ) {
             CustomTextButton(
                 modifier = Modifier.weight(1f),
-                containerColor = Blue50,
+                containerColor = Blue50.copy(alpha = 0.8f),
+                contentColor = White100,
                 onClick = {
                     onEditButtonClick()
                 }
@@ -381,7 +381,8 @@ private fun UserPostCard(
 
             CustomTextButton(
                 modifier = Modifier.weight(1f),
-                containerColor = Red200.copy(alpha = 0.7f),
+                containerColor = Red200.copy(alpha = 0.8f),
+                contentColor = White100,
                 onClick = {
                     onDeleteButtonClick()
                 }
@@ -389,7 +390,8 @@ private fun UserPostCard(
                 Icon(
                     modifier = Modifier.size(20.dp),
                     imageVector = ImageVector.vectorResource(R.drawable.ic_delete),
-                    contentDescription = null
+                    contentDescription = null,
+                    tint = White100
                 )
                 Spacer(Modifier.width(4.dp))
 

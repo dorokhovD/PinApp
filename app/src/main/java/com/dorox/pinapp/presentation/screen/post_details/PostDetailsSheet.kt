@@ -210,7 +210,7 @@ fun PostCardDetails(
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 2,
                 fontWeight = FontWeight.Bold,
-                fontSize = 20.sp
+                fontSize = 22.sp
             )
             if (currentPost.description != "") {
 
@@ -226,41 +226,45 @@ fun PostCardDetails(
 
         // Изображение
         if (currentPost.imageUrl.isNotEmpty()) {
-            Box(
+            Card(
                 modifier = modifier
-                    .clickable {
-                        onImageClick()
-                    }
                     .fillMaxWidth()
                     .heightIn(max = 200.dp)
                     .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(24.dp)),
+                    .clip(RoundedCornerShape(24.dp))
             ) {
-                AsyncImage(
-                    modifier = Modifier.fillMaxWidth(),
-                    model = currentPost.imageUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.FillWidth,
-                    placeholder = painterResource(R.drawable.ic_photo_250),
-                    error = painterResource(R.drawable.ic_clear),
-                )
-                Box(
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .size(32.dp)
-                        .align(Alignment.BottomEnd)
-                        .background(color = Orange5, shape = CircleShape)
-                        .clip(CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
+                Box(modifier = Modifier.fillMaxSize()) {
+                    AsyncImage(
                         modifier = Modifier
-                            .size(20.dp),
-                        imageVector = ImageVector.vectorResource(R.drawable.ic_zoom),
+                            .fillMaxWidth()
+                            .clickable {
+                                onImageClick()
+                            },
+                        model = currentPost.imageUrl,
                         contentDescription = null,
-                        tint = Orange300
+                        contentScale = ContentScale.FillWidth,
+                        placeholder = painterResource(R.drawable.ic_photo_250),
+                        error = painterResource(R.drawable.ic_clear),
                     )
+                    Box(
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .size(32.dp)
+                            .align(Alignment.BottomEnd)
+                            .background(color = Orange5, shape = CircleShape)
+                            .clip(CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            modifier = Modifier
+                                .size(20.dp),
+                            imageVector = ImageVector.vectorResource(R.drawable.ic_zoom),
+                            contentDescription = null,
+                            tint = Orange300
+                        )
+                    }
                 }
+
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -366,16 +370,10 @@ fun FullScreenImage(
             usePlatformDefaultWidth = false
         )
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .blur(24.dp)
-        ) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    //.blur(50.dp)
-                    //.background(color = Gray500)
+                    .background(color = Orange5)
                     .pointerInput(Unit) {
                         detectDragGestures(
                             onDragEnd = {
@@ -411,12 +409,10 @@ fun FullScreenImage(
                     Icon(
                         imageVector = ImageVector.vectorResource(R.drawable.ic_clear),
                         contentDescription = null,
-                        tint = White100
+                        tint = Orange300
                     )
                 }
             }
-        }
-
     }
 }
 private suspend fun copyTextToClipboard(context: Context, text: String, clipboard: Clipboard) {

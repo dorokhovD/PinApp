@@ -1,30 +1,23 @@
 package com.dorox.pinapp.presentation.navigation
 
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.dorox.pinapp.presentation.screen.posts.PostsScreen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NavGraph(
     modifier: Modifier = Modifier,
     navHostController: NavHostController,
     postsScreenContent: @Composable () -> Unit,
     mapScreenContent: @Composable () -> Unit,
+    chatScreenContent: @Composable () -> Unit,
     profileScreenContent: @Composable () -> Unit,
     createPostScreenContent: @Composable () -> Unit,
     authScreenContent: @Composable () -> Unit,
@@ -41,16 +34,16 @@ fun NavGraph(
 
         composable(
             route = Screen.Posts.route,
-            enterTransition = { fadeIn() },
-            exitTransition = { fadeOut()  }
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
         ) {
             postsScreenContent()
         }
 
         composable(
             route = Screen.CreatePost.route,
-            enterTransition = { fadeIn()},
-            exitTransition = { fadeOut()}
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
         ) {
             createPostScreenContent()
         }
@@ -60,43 +53,51 @@ fun NavGraph(
             arguments = listOf(navArgument("postId") {
                 type = NavType.StringType
             }),
-            enterTransition = { fadeIn()},
-            exitTransition = { fadeOut()}
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
         ) {
             editPostScreenContent()
         }
 
         composable(
             route = Screen.Map.route,
-            enterTransition = { fadeIn()  },
-            exitTransition = { fadeOut()  }
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
         ) {
             mapScreenContent()
         }
 
         composable(
+            route = Screen.Chats.route,
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
+        ) {
+            chatScreenContent()
+        }
+
+        composable(
             route = Screen.Profile.route,
-//            enterTransition = { fadeIn() },
-//            exitTransition = { fadeOut() }
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
         ) {
             profileScreenContent()
         }
 
         composable(
             route = Screen.Auth.route,
-
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
         ) {
             authScreenContent()
         }
 
         composable(
             route = Screen.UserPosts.route,
-            enterTransition = { fadeIn()  },
-            exitTransition = { fadeOut()  }
-            ) {
+            enterTransition = { fadeIn(tween(200))  },
+            exitTransition = { fadeOut(tween(200))  }
+        ) {
             userPostsScreenContent()
         }
-
     }
 }
 
@@ -105,6 +106,7 @@ sealed class Screen(val route: String) {
     object Posts : Screen("posts")
     object CreatePost : Screen("create_post")
     object Map : Screen("map")
+    object Chats : Screen("chats")
     object Profile : Screen("profile")
     object Auth : Screen("auth")
     object UserPosts : Screen("user_posts")

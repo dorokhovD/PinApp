@@ -16,7 +16,7 @@ interface AuthRepository {
 
     suspend fun signUp(displayName: String, email: String, password: String): String
 
-    suspend fun resetPassword(email: String)
+    suspend fun resetPassword(email: String): String
 
     fun isAnonymous(): Boolean
 

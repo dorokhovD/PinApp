@@ -28,8 +28,8 @@ class MainActivity : ComponentActivity() {
            this,
            BuildConfig.MAPS_API_KEY
        )
-
         enableEdgeToEdge()
+
         setContent {
             PinAppTheme {
                 MainScreen()

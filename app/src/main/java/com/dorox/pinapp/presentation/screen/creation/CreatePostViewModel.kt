@@ -9,8 +9,7 @@ import com.dorox.pinapp.domain.entity.Category
 import com.dorox.pinapp.domain.entity.Status
 import com.dorox.pinapp.domain.mapper.toPost
 import com.dorox.pinapp.domain.usecase.CreatePostUseCase
-import com.dorox.pinapp.domain.usecase.GetSuggestionUseCase
-import com.dorox.pinapp.presentation.screen.posts.PostsCommand
+import com.dorox.pinapp.domain.usecase.GetAddressesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -24,7 +23,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @HiltViewModel
 class CreatePostViewModel @Inject constructor(
     private val createPostUseCase: CreatePostUseCase,
-    private val getSuggestionUseCase: GetSuggestionUseCase
+    private val getAddressesUseCase: GetAddressesUseCase
 )  : ViewModel() {
 
     private val _state = MutableStateFlow<CreatePostState>(CreatePostState.Creation())
@@ -120,7 +119,7 @@ class CreatePostViewModel @Inject constructor(
 
                 suggestJob = viewModelScope.launch {
                     delay(300.milliseconds)
-                    val result = getSuggestionUseCase(query = command.address)
+                    val result = getAddressesUseCase(query = command.address)
                     _suggestionsState.value = result
                 }
             }

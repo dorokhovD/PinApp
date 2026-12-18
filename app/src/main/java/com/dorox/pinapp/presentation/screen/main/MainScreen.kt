@@ -1,13 +1,10 @@
 package com.dorox.pinapp.presentation.screen.main
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -30,23 +27,18 @@ import com.dorox.pinapp.presentation.navigation.NavGraph
 import com.dorox.pinapp.presentation.navigation.NavigationItem
 import com.dorox.pinapp.presentation.navigation.Screen
 import com.dorox.pinapp.presentation.screen.auth.AuthScreen
+import com.dorox.pinapp.presentation.screen.chat.ChatsScreen
 import com.dorox.pinapp.presentation.screen.creation.CreatePostScreen
 import com.dorox.pinapp.presentation.screen.editing.EditPostScreen
 import com.dorox.pinapp.presentation.screen.map.MapScreen
 import com.dorox.pinapp.presentation.screen.posts.PostsScreen
 import com.dorox.pinapp.presentation.screen.profile.ProfileScreen
 import com.dorox.pinapp.presentation.screen.user_posts.UsersPostsScreen
-import com.dorox.pinapp.ui.theme.Gray400
-import com.dorox.pinapp.ui.theme.Gray500
-import com.dorox.pinapp.ui.theme.Gray550
-import com.dorox.pinapp.ui.theme.Orange10
-import com.dorox.pinapp.ui.theme.Orange200
+import com.dorox.pinapp.ui.theme.Gray100
 import com.dorox.pinapp.ui.theme.Orange300
 import com.dorox.pinapp.ui.theme.Orange5
-import com.dorox.pinapp.ui.theme.Orange50
 import com.dorox.pinapp.ui.theme.White100
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen() {
 
@@ -78,9 +70,15 @@ fun MainScreen() {
                     navController = navController
                 )
             },
+
             mapScreenContent = {
                 MapScreen()
             },
+
+            chatScreenContent = {
+                ChatsScreen()
+            },
+
             createPostScreenContent = {
                 CreatePostScreen(
                     onFinished = {
@@ -88,6 +86,7 @@ fun MainScreen() {
                     },
                 )
             },
+
             profileScreenContent = {
                 ProfileScreen(
                     onRegisterButtonClick = {
@@ -104,6 +103,7 @@ fun MainScreen() {
                     }
                 )
             },
+
             authScreenContent = {
                 AuthScreen(
                     onFinished = {
@@ -111,6 +111,7 @@ fun MainScreen() {
                     },
                 )
             },
+
             userPostsScreenContent = {
                 UsersPostsScreen(
                     onBackIconClick = {
@@ -121,6 +122,7 @@ fun MainScreen() {
                     }
                 )
             },
+
             editPostScreenContent = {
                 EditPostScreen(
                     onBackIconClick = {
@@ -144,7 +146,11 @@ private fun AppBottomNavigationBar(
     backStackEntry: NavBackStackEntry?
 ) {
     AnimatedVisibility(
-        visible = currentRoute in listOf(Screen.Posts.route, Screen.Map.route, Screen.Profile.route),
+        visible = currentRoute in listOf(
+            Screen.Posts.route,
+            Screen.Map.route,
+            Screen.Chats.route,
+            Screen.Profile.route)
     ) {
 
         ShortNavigationBar(
@@ -155,7 +161,8 @@ private fun AppBottomNavigationBar(
             val navItems = listOf(
                 NavigationItem.Posts,
                 NavigationItem.Map,
-                NavigationItem.Profile,
+                NavigationItem.Chats,
+                NavigationItem.Profile
             )
 
             navItems.forEach { item ->
@@ -199,8 +206,8 @@ private fun AppBottomNavigationBar(
                     colors = ShortNavigationBarItemDefaults.colors(
                         selectedTextColor = Orange300,
                         selectedIconColor = Orange300,
-                        unselectedIconColor = Gray500,
-                        unselectedTextColor = Gray500,
+                        unselectedIconColor = Gray100,
+                        unselectedTextColor = Gray100,
                         selectedIndicatorColor = Orange5
                     ),
                 )
